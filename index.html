@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaming World Hub</title>
+
+<style>
+/* ================= BODY ================= */
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    color: white;
+}
+
+/* ================= HEADER ================= */
+header {
+    text-align: center;
+    padding: 15px;
+    background: black;
+}
+
+/* ================= FORM ================= */
+.form-section {
+    padding: 20px;
+}
+
+input {
+    display: block;
+    margin: 10px 0;
+    padding: 10px;
+    width: 90%;
+}
+
+button {
+    padding: 10px;
+    background: blue;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* ================= POPUPS ================= */
+.popup-overlay {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-box {
+    background: white;
+    color: black;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    width: 300px;
+}
+
+.popup-box button {
+    margin-top: 15px;
+    padding: 10px;
+    background: green;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+</style>
+
+</head>
+<body>
+
+<!-- 🎮 WELCOME POPUP -->
+<div id="welcomePopup" class="popup-overlay">
+    <div class="popup-box">
+        <h2>🎮 Welcome to Gaming World Hub</h2>
+        <p>Enjoy gaming news, reviews and fun content!</p>
+        <button onclick="closeWelcome()">Enter Site</button>
+    </div>
+</div>
+
+<!-- ✅ SUCCESS POPUP -->
+<div id="successPopup" class="popup-overlay">
+    <div class="popup-box">
+        <h2>✅ Success!</h2>
+        <p id="successText"></p>
+        <button onclick="closeSuccess()">Close</button>
+    </div>
+</div>
+
+<header>
+    <h1>Gaming World Hub</h1>
+</header>
+
+<main>
+
+<section class="form-section">
+    <h2>Contact Form</h2>
+
+    <form onsubmit="return submitForm(event)">
+
+        <input type="text" id="name" placeholder="Full Name">
+        <input type="email" id="email" placeholder="Email Address">
+        <input type="tel" id="phone" placeholder="Phone Number">
+
+        <div>
+            <label><input type="radio" name="gender" value="Male"> Male</label>
+            <label><input type="radio" name="gender" value="Female"> Female</label>
+            <label><input type="radio" name="gender" value="Other"> Other</label>
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+</section>
+
+</main>
+
+<script>
+// ================= WELCOME POPUP =================
+window.onload = function () {
+    document.getElementById("welcomePopup").style.display = "flex";
+};
+
+function closeWelcome() {
+    document.getElementById("welcomePopup").style.display = "none";
+}
+
+// ================= SUCCESS POPUP =================
+function closeSuccess() {
+    document.getElementById("successPopup").style.display = "none";
+}
+
+// ================= FORM VALIDATION =================
+function submitForm(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let gender = document.querySelector("input[name='gender']:checked");
+
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (name === "" || email === "" || phone === "" || !gender) {
+        alert("Please fill all fields!");
+        return false;
+    }
+
+    if (!emailPattern.test(email)) {
+        alert("Invalid email format!");
+        return false;
+    }
+
+    if (phone.length < 10) {
+        alert("Phone number must be at least 10 digits!");
+        return false;
+    }
+
+    // SHOW SUCCESS POPUP (NOT ALERT)
+    document.getElementById("successText").innerText =
+        "Welcome " + name + "! Your form was submitted successfully.";
+
+    document.getElementById("successPopup").style.display = "flex";
+
+    return false;
+}
+</script>
+
+</body>
+</html>
